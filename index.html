@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAUR SCAN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f172a;color:white;font-family:Arial}
+header{padding:22px;background:#172554;font-size:25px;font-weight:bold;color:#38bdf8}
+main{max-width:850px;margin:auto;padding:20px}
+.card{background:#1e293b;padding:22px;border-radius:15px;margin:20px 0}
+h1{font-size:30px}
+p{color:#cbd5e1}
+label{display:block;margin:18px 0 8px}
+select,input{width:100%;padding:14px;border-radius:8px;background:#0f172a;color:white;border:1px solid #475569}
+.upload{border:2px dashed #38bdf8;padding:25px;border-radius:12px;text-align:center}
+button{width:100%;padding:15px;margin-top:15px;border:0;border-radius:8px;background:#0284c7;color:white;font-size:17px;font-weight:bold}
+#result{white-space:pre-wrap;overflow-wrap:anywhere;color:#38bdf8}
+</style>
+</head>
+<body>
+<header>✦ GAUR SCAN</header>
+<main>
+<h1>Bill to Tally Prime</h1>
+<p>Smart Invoice Scanning System</p>
+
+<div class="card">
+<h2>Upload Your Bills</h2>
+
+<label>Voucher Type</label>
+<select id="type">
+<option>Purchase</option>
+<option>Sales</option>
+</select>
+
+<label>Bill Language</label>
+<select id="language">
+<option>Auto Detect</option>
+<option>Gujarati</option>
+<option>Hindi</option>
+<option>English</option>
+</select>
+
+<label>Select PDF or Images</label>
+<div class="upload">
+<p>📄 Upload Your Bills</p>
+<input type="file" id="files" accept=".pdf,image/*" multiple>
+</div>
+
+<button onclick="uploadBills()">Select Bills</button>
+<p id="result"></p>
+</div>
+
+<div class="card">
+<h2>Scanning Features</h2>
+<p>✓ Gujarati, Hindi and English bills</p>
+<p>✓ Purchase and Sales bills</p>
+<p>✓ PDF and Image upload</p>
+<p>✓ Multiple bill selection</p>
+<p>✓ Invoice date and GST extraction (backend required)</p>
+<p>✓ Handwriting recognition (backend required)</p>
+</div>
+
+<div class="card">
+<h2>Tally Prime Export</h2>
+<p>Extracted data will be checked before export.</p>
+<button disabled>Export Tally XML – Coming Soon</button>
+</div>
+</main>
+
+<script>
+function uploadBills(){
+ const files=document.getElementById('files').files;
+ const result=document.getElementById('result');
+ if(!files.length){
+ result.textContent='Please select bills first.';
+ return;
+ }
+ result.textContent='Selected '+files.length+' files:\n';
+ for(let f of files){
+ result.textContent+=f.name+' ('+(f.size/1024).toFixed(1)+' KB)\n';
+ }
+ result.textContent+='\nFile selection successful. OCR processing is not connected yet.';
+}
+</script>
+</body>
+</html>
